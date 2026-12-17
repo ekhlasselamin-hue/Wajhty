@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترحال للسياحة | باقات سفر وفنادق وجولات</title>
+<meta name="description" content="باقات سياحية متكاملة تشمل الطيران والفنادق والجولات بأسعار منافسة. احجز رحلتك القادمة الآن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { cairo: ['Cairo','sans-serif'] },
+  colors: { brand: { red:'#E8101E', green:'#2E9B3A', blue:'#1B2FE0', navy:'#0E1A78', ink:'#10163A', sky:'#F3F5FF' } }
+}}};
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { font-family: 'Cairo', sans-serif; color:#10163A; }
+  :focus-visible { outline: 3px solid #2E9B3A; outline-offset: 2px; }
+  .hero-bg { background:
+      radial-gradient(900px 400px at 85% 10%, rgba(232,16,30,.28), transparent 60%),
+      radial-gradient(700px 400px at 5% 90%, rgba(46,155,58,.30), transparent 60%),
+      linear-gradient(135deg, #0E1A78 0%, #1B2FE0 100%); }
+  .hero-bg.has-img { background-size: cover; background-position: center; }
+  .card-img { height: 11rem; background-size: cover; background-position: center; }
+  .stripe { height: 5px; background: linear-gradient(90deg,#E8101E 0 33.3%,#2E9B3A 33.3% 66.6%,#1B2FE0 66.6%); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="bg-white antialiased">
+
+<!-- الهيدر -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
+  <div class="stripe"></div>
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#home" class="flex items-center gap-2">
+      <img src="logo.png" alt="شعار الشركة" class="h-11 w-auto" id="logoHeader">
+      <span class="font-black text-lg leading-none" data-company>ترحال للسياحة</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+      <a href="#home" class="hover:text-brand-blue">الرئيسية</a>
+      <a href="#packages" class="hover:text-brand-blue">باقاتنا</a>
+      <a href="#why" class="hover:text-brand-blue">لماذا نحن</a>
+      <a href="#reviews" class="hover:text-brand-blue">آراء العملاء</a>
+      <a href="#contact" class="hover:text-brand-blue">تواصل معنا</a>
+    </nav>
+    <a href="#booking" class="bg-brand-red hover:bg-red-700 text-white font-bold text-sm px-4 py-2.5 rounded-lg transition">احجز رحلتك</a>
+  </div>
+</header>
+
+<!-- البانر الرئيسي -->
+<section id="home" class="hero-bg text-white">
+  <div class="max-w-6xl mx-auto px-4 py-16 md:py-28">
+    <span class="inline-block bg-white/15 border border-white/25 text-xs md:text-sm px-3 py-1 rounded-full mb-5">اكتشف متعة السفر بأفضل قيمة</span>
+    <h1 class="font-black text-4xl md:text-6xl leading-tight max-w-3xl">اكتشف أجمل وجهات العالم بأسعار لا تُنافس</h1>
+    <p class="mt-5 text-white/85 text-base md:text-lg max-w-xl">باقات سياحية متكاملة تشمل الطيران والفنادق الفاخرة والجولات السياحية لأكثر الوجهات سحراً.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#packages" class="bg-brand-red hover:bg-red-700 font-bold px-6 py-3 rounded-lg transition">استعرض العروض</a>
+      <a href="#contact" class="border border-white/50 hover:bg-white/10 font-bold px-6 py-3 rounded-lg transition">تواصل معنا الآن</a>
+    </div>
+    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
+      <span>⭐ تقييم 4.9/5</span><span>✅ تأكيد فوري</span><span>💳 دفع آمن ومريح</span>
+    </div>
+  </div>
+</section>
+
+<!-- أشهر الباقات -->
+<section id="packages" class="bg-brand-sky py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-black text-center">أشهر الباقات السياحية</h2>
+    <p class="text-center text-slate-500 mt-2">باقات متكاملة ومصممة بعناية لتجربة سفر لا تُنسى</p>
+    <div id="pkgGrid" class="mt-10 grid gap-6 md:grid-cols-2"></div>
+  </div>
+</section>
+
+<!-- لماذا تسافر معنا -->
+<section id="why" class="py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-black text-center">لماذا تسافر معنا؟</h2>
+    <p class="text-center text-slate-500 mt-2">نضمن لك الراحة والتميز في كل خطوة من رحلتك</p>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      <div class="flex gap-4 p-5 rounded-xl border border-slate-100 shadow-sm"><div class="text-3xl">🗺️</div><div><h3 class="font-bold text-lg">برامج سياحية متكاملة</h3><p class="text-slate-500 text-sm mt-1">جداول يومية منظمة تشمل الجولات والإرشاد السياحي.</p></div></div>
+      <div class="flex gap-4 p-5 rounded-xl border border-slate-100 shadow-sm"><div class="text-3xl">🏨</div><div><h3 class="font-bold text-lg">تذاكر وفنادق مضمونة</h3><p class="text-slate-500 text-sm mt-1">حجوزات مؤكدة مع أفضل شركات الطيران والفنادق حول العالم.</p></div></div>
+      <div class="flex gap-4 p-5 rounded-xl border border-slate-100 shadow-sm"><div class="text-3xl">🏷️</div><div><h3 class="font-bold text-lg">أفضل الأسعار</h3><p class="text-slate-500 text-sm mt-1">عروض حصرية وباقات تنافسية تناسب ميزانيتك.</p></div></div>
+      <div class="flex gap-4 p-5 rounded-xl border border-slate-100 shadow-sm"><div class="text-3xl">🎧</div><div><h3 class="font-bold text-lg">دعم فني 24/7</h3><p class="text-slate-500 text-sm mt-1">فريق دعم متواجد على مدار الساعة طوال فترة رحلتك.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- شريط الأرقام -->
+<section class="bg-brand-blue text-white py-12">
+  <div class="max-w-6xl mx-auto px-4 grid grid-cols-3 gap-4 text-center">
+    <div><div class="text-3xl md:text-5xl font-black">10 سنوات</div><div class="text-white/80 text-sm mt-1">خبرة في تنظيم الرحلات</div></div>
+    <div><div class="text-3xl md:text-5xl font-black" dir="ltr">+40</div><div class="text-white/80 text-sm mt-1">وجهة عالمية</div></div>
+    <div><div class="text-3xl md:text-5xl font-black" dir="ltr">+5,000</div><div class="text-white/80 text-sm mt-1">مسافر سعيد</div></div>
+  </div>
+</section>
+
+<!-- آراء المسافرين -->
+<section id="reviews" class="py-16 bg-brand-sky">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-black text-center">آراء مسافرينا</h2>
+    <p class="text-center text-slate-500 mt-2">شهادات حقيقية من مسافرين شاركونا رحلاتهم</p>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <figure class="bg-white rounded-xl p-6 shadow-sm text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-brand-green text-white grid place-items-center text-xl font-black">خ</div>
+        <div class="text-yellow-500 mt-3">★★★★★</div>
+        <figcaption class="font-bold mt-1">خالد العتيبي</figcaption>
+        <blockquote class="text-slate-600 text-sm mt-2">خدمة 24/7 كانت متواجدة دائماً للإجابة على استفساراتنا في دبي. باقة ممتازة وسعر مناسب.</blockquote>
+      </figure>
+      <figure class="bg-white rounded-xl p-6 shadow-sm text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-brand-red text-white grid place-items-center text-xl font-black">س</div>
+        <div class="text-yellow-500 mt-3">★★★★★</div>
+        <figcaption class="font-bold mt-1">سارة عبدالله</figcaption>
+        <blockquote class="text-slate-600 text-sm mt-2">تجربتي مع عائلتي في ماليزيا كانت فوق التوقعات. الفندق رائع والجدول مفيد جداً.</blockquote>
+      </figure>
+      <figure class="bg-white rounded-xl p-6 shadow-sm text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-brand-blue text-white grid place-items-center text-xl font-black">أ</div>
+        <div class="text-yellow-500 mt-3">★★★★★</div>
+        <figcaption class="font-bold mt-1">أحمد المري</figcaption>
+        <blockquote class="text-slate-600 text-sm mt-2">رحلة منظمة وممتازة إلى تركيا. كل شيء كان مرتباً من الاستقبال في المطار وحتى العودة. شكراً للفريق الرائع!</blockquote>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- نموذج الحجز -->
+<section id="booking" class="py-16">
+  <div class="max-w-xl mx-auto px-4">
+    <div class="rounded-2xl border border-slate-100 shadow-lg p-6 md:p-8">
+      <h2 class="text-2xl md:text-3xl font-black text-center">احجز رحلتك القادمة الآن</h2>
+      <p class="text-center text-slate-500 mt-2 text-sm">اترك بياناتك وسيتواصل معك مستشار السفر خلال دقائق</p>
+      <form id="bookForm" class="mt-6 grid gap-4">
+        <label class="grid gap-1 text-sm font-semibold">الاسم الكامل
+          <input id="fName" required placeholder="أدخل اسمك الكامل" class="border border-slate-200 rounded-lg px-3 py-2.5 font-normal">
+        </label>
+        <label class="grid gap-1 text-sm font-semibold">رقم الواتساب
+          <input id="fPhone" required type="tel" dir="ltr" placeholder="+966 500 000 000" class="border border-slate-200 rounded-lg px-3 py-2.5 font-normal text-right">
+        </label>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="grid gap-1 text-sm font-semibold">الوجهة المطلوبة
+            <select id="fDest" required class="border border-slate-200 rounded-lg px-3 py-2.5 font-normal bg-white"></select>
+          </label>
+          <label class="grid gap-1 text-sm font-semibold">عدد المسافرين
+            <select id="fPax" required class="border border-slate-200 rounded-lg px-3 py-2.5 font-normal bg-white">
+              <option value="">اختر العدد</option>
+              <option>فرد واحد</option><option>فردان</option><option>3 أفراد</option><option>4 أفراد</option><option>عائلة (5 أو أكثر)</option>
+            </select>
+          </label>
+        </div>
+        <button class="bg-brand-red hover:bg-red-700 text-white font-bold py-3 rounded-lg transition">إرسال الطلب عبر واتساب</button>
+        <p class="text-xs text-slate-400 text-center">🔒 بياناتك آمنة معنا وستُستخدم للتواصل فقط</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- الفوتر -->
+<footer id="contact" class="bg-brand-ink text-white">
+  <div class="stripe"></div>
+  <div class="max-w-6xl mx-auto px-4 py-12 grid gap-8 md:grid-cols-3">
+    <div>
+      <div class="inline-flex items-center gap-2 bg-white rounded-lg px-3 py-2">
+        <img src="logo.png" alt="شعار الشركة" class="h-10 w-auto" id="logoFooter">
+        <span class="font-black text-brand-ink" data-company>ترحال للسياحة</span>
+      </div>
+      <p class="text-white/70 text-sm mt-4">بوابتك لاستكشاف أجمل وجهات العالم براحة وأمان وبأفضل الأسعار.</p>
+    </div>
+    <div>
+      <h3 class="font-bold mb-3">روابط سريعة</h3>
+      <ul class="grid gap-2 text-sm text-white/75">
+        <li><a href="#home" class="hover:text-white">الرئيسية</a></li>
+        <li><a href="#packages" class="hover:text-white">باقاتنا</a></li>
+        <li><a href="#why" class="hover:text-white">لماذا نحن</a></li>
+        <li><a href="#reviews" class="hover:text-white">آراء العملاء</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold mb-3">تواصل معنا</h3>
+      <ul class="grid gap-2 text-sm text-white/75">
+        <li>📞 <a id="cPhone" dir="ltr" class="hover:text-white"></a></li>
+        <li>✉️ <a id="cMail" class="hover:text-white"></a></li>
+        <li>📍 <span id="cAddr"></span></li>
+      </ul>
+      <p class="text-white/60 text-xs mt-4">نقبل: Visa · Mastercard · mada · Apple Pay</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10 text-center text-xs text-white/50 py-4">
+    © <span id="yr"></span> <span data-company></span>. جميع الحقوق محفوظة.
+  </div>
+</footer>
+
+<script>
+/* ===== عدّل بياناتك هنا فقط ===== */
+const CONFIG = {
+  company: "ترحال للسياحة",           // اسم الشركة
+  whatsapp: "966500000000",           // رقم الواتساب بصيغة دولية بدون + أو أصفار
+  phoneDisplay: "+966 123 456 789",
+  email: "info@terhal.com",
+  address: "الرياض، السعودية",
+  heroImage: "",                      // اختياري: مسار صورة البانر مثل "images/hero.jpg"
+  packages: [
+    { dest: "تركيا - إسطنبول",   nights: "6 ليالٍ / 7 أيام", price: 650, includes: ["طيران مباشر","فندق 5 نجوم","جولات يومية"], emoji: "🕌", img: "", grad: "from-brand-red to-brand-navy" },
+    { dest: "ماليزيا - كوالالمبور", nights: "7 ليالٍ / 8 أيام", price: 790, includes: ["طيران","منتجع فاخر","تذاكر سياحية"],   emoji: "🏙️", img: "", grad: "from-brand-blue to-brand-green" },
+    { dest: "دبي - الإمارات",    nights: "4 ليالٍ / 5 أيام", price: 520, includes: ["طيران","فندق 5 نجوم","جولة تسوق وترفيه"], emoji: "🏜️", img: "", grad: "from-brand-navy to-brand-red" },
+    { dest: "شرم الشيخ - مصر",   nights: "5 ليالٍ / 6 أيام", price: 430, includes: ["طيران","منتجع شامل","رحلة غوص"],        emoji: "🏖️", img: "", grad: "from-brand-green to-brand-blue" }
+  ]
+};
+/* ================================ */
+
+const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-company]').forEach(e => e.textContent = CONFIG.company);
+document.title = CONFIG.company + " | باقات سفر وفنادق وجولات";
+$('cPhone').textContent = CONFIG.phoneDisplay; $('cPhone').href = "tel:" + CONFIG.phoneDisplay.replace(/\s/g,'');
+$('cMail').textContent = CONFIG.email; $('cMail').href = "mailto:" + CONFIG.email;
+$('cAddr').textContent = CONFIG.address;
+$('yr').textContent = new Date().getFullYear();
+if (CONFIG.heroImage) {
+  const h = $('home'); h.classList.add('has-img');
+  h.style.backgroundImage = `linear-gradient(rgba(14,26,120,.72),rgba(14,26,120,.55)),url('${CONFIG.heroImage}')`;
+}
+
+// بطاقات الباقات
+$('pkgGrid').innerHTML = CONFIG.packages.map((p, i) => `
+  <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
+    <div class="card-img bg-gradient-to-br ${p.grad} relative grid place-items-center text-6xl"
+         ${p.img ? `style="background-image:url('${p.img}')"` : ''}>
+      ${p.img ? '' : p.emoji}
+      <span class="absolute top-3 right-3 bg-white/95 text-brand-ink text-xs font-bold px-3 py-1 rounded-full">${p.dest}</span>
+    </div>
+    <div class="p-5">
+      <div class="flex items-center justify-between text-sm text-slate-500">
+        <span>⏳ ${p.nights}</span>
+      </div>
+      <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+        ${p.includes.map(x => `<li class="flex items-center gap-1"><span class="text-brand-green">✔</span>${x}</li>`).join('')}
+      </ul>
+      <div class="mt-5 flex items-center justify-between">
+        <div><span class="text-xs text-slate-500">ابتداءً من</span> <span class="text-2xl font-black text-brand-blue" dir="ltr">$${p.price}</span></div>
+        <button data-book="${i}" class="bg-brand-red hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-lg transition">احجز الآن</button>
+      </div>
+    </div>
+  </article>`).join('');
+
+// قائمة الوجهات في النموذج
+$('fDest').innerHTML = '<option value="">اختر وجهتك</option>' +
+  CONFIG.packages.map(p => `<option>${p.dest}</option>`).join('') + '<option>وجهة أخرى</option>';
+
+// زر "احجز الآن": ينقل للنموذج ويختار الوجهة تلقائياً
+$('pkgGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-book]'); if (!b) return;
+  $('fDest').value = CONFIG.packages[b.dataset.book].dest;
+  $('booking').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => $('fName').focus({ preventScroll: true }), 600);
+});
+
+// إرسال الطلب إلى واتساب برسالة جاهزة
+$('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const pkg = CONFIG.packages.find(p => p.dest === $('fDest').value);
+  const msg = `السلام عليكم، أرغب بحجز رحلة:\n` +
+    `الاسم: ${$('fName').value}\nالواتساب: ${$('fPhone').value}\n` +
+    `الوجهة: ${$('fDest').value}${pkg ? ` (${pkg.nights} - ابتداءً من $${pkg.price})` : ''}\n` +
+    `عدد المسافرين: ${$('fPax').value}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+
+// إن لم يوجد logo.png يظهر اسم الشركة فقط
+['logoHeader','logoFooter'].forEach(id => $(id).addEventListener('error', e => e.target.style.display = 'none'));
+</script>
+</body>
+</html>
